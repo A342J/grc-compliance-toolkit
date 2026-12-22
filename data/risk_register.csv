@@ -10,3 +10,8 @@ R-008,Non-compliance with data protection law,Compliance,2,4,Legal,Mitigate,CTL-
 R-009,Insecure code released to production,Technology,3,3,Engineering,Mitigate,CTL-26;CTL-27,2027-02-28,Open
 R-010,Security incident not detected in time,Technology,3,4,Security Ops,Mitigate,CTL-22;CTL-23;CTL-13,2027-01-31,Open
 R-011,Laptop theft exposes customer data,Technology,2,3,IT Ops,Accept,CTL-25;CTL-18,2026-12-31,Accepted
+R-012,Staff paste customer data into an unapproved AI app,AI,4,4,CISO,Mitigate,AI-03;AI-01;CTL-29;CTL-17,2027-02-28,Open
+R-013,Prompt injection makes a customer-facing AI assistant leak data,AI,3,4,Engineering,Mitigate,AI-07;AI-08;AI-04,2027-03-31,Open
+R-014,AI vendor reuses our data to train its models,AI,3,3,Procurement,Mitigate,AI-09;CTL-11,2027-03-31,Open
+R-015,Attacker tricks help desk into resetting an admin's MFA,People,3,5,IT Ops,Mitigate,CTL-32;CTL-07;CTL-17,2027-01-31,Open
+R-016,Stolen OAuth token from a connected SaaS app exposes CRM data,Third Party,3,4,IT Ops,Mitigate,CTL-31;CTL-12;CTL-23,2027-02-15,Open

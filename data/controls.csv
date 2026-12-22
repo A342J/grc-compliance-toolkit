@@ -1,29 +1,45 @@
-control_id,domain,control_name,iso27001_2022,soc2_tsc,nist_csf_2,owner,status
-CTL-01,Governance,Information security policy approved and reviewed yearly,5.1,CC5.3,GV.PO-01,CISO,Implemented
-CTL-02,Governance,Security roles and responsibilities defined,5.2,CC1.3,GV.RR-02,CISO,Implemented
-CTL-03,Governance,Legal and regulatory requirements register,5.31,,GV.OC-03,Legal,Partial
-CTL-04,Asset Management,Inventory of information assets with owners,5.9,CC6.1,ID.AM-01,IT Ops,Implemented
-CTL-05,Access Control,Access control policy (least privilege),5.15,CC6.1,PR.AA-05,IT Ops,Implemented
-CTL-06,Access Control,User lifecycle: joiner / mover / leaver,5.16,CC6.2,PR.AA-01,HR + IT Ops,Partial
-CTL-07,Access Control,Multi-factor authentication for all remote and admin access,8.5,CC6.1,PR.AA-03,IT Ops,Implemented
-CTL-08,Access Control,Quarterly user access reviews,5.18,CC6.3,PR.AA-05,System Owners,Not implemented
-CTL-09,Access Control,Privileged access restricted and logged,8.2,CC6.3,PR.AA-05,IT Ops,Partial
-CTL-10,Supplier Management,Supplier security due diligence before onboarding,5.19,CC9.2,GV.SC-06,Procurement,Partial
-CTL-11,Supplier Management,Security clauses in supplier contracts,5.20,CC9.2,GV.SC-05,Legal,Implemented
-CTL-12,Supplier Management,Ongoing monitoring of critical suppliers,5.22,CC9.2,GV.SC-07,Procurement,Not implemented
-CTL-13,Incident Management,Incident response plan with defined roles,5.24,CC7.3,RS.MA-01,Security Ops,Implemented
-CTL-14,Incident Management,Post-incident review and lessons learned,5.27,CC7.5,ID.IM-03,Security Ops,Partial
-CTL-15,Business Continuity,ICT continuity plan tested yearly,5.30,A1.3,RC.RP-01,IT Ops,Not implemented
-CTL-16,People,Background screening before hiring,6.1,CC1.4,,HR,Implemented
-CTL-17,People,Security awareness training at onboarding and yearly,6.3,CC2.2,PR.AT-01,HR,Implemented
-CTL-18,Technology,Endpoint protection on all laptops and servers,8.7,CC6.8,DE.CM-01,IT Ops,Implemented
-CTL-19,Technology,Vulnerability scanning and patching within SLA,8.8,CC7.1,ID.RA-01,IT Ops,Partial
-CTL-20,Technology,Secure configuration baselines,8.9,CC7.1,PR.PS-01,IT Ops,Partial
-CTL-21,Technology,Backups taken daily and restore-tested,8.13,A1.2,PR.DS-11,IT Ops,Implemented
-CTL-22,Technology,Security logging with retention,8.15,CC7.2,PR.PS-04,Security Ops,Implemented
-CTL-23,Technology,Security monitoring and alerting,8.16,CC7.2,DE.CM-01,Security Ops,Partial
-CTL-24,Technology,Network segmentation and firewall rules review,8.20,CC6.6,PR.IR-01,IT Ops,Implemented
-CTL-25,Technology,Encryption of data at rest and in transit,8.24,CC6.7,PR.DS-01,IT Ops,Implemented
-CTL-26,Technology,Secure development and code review,8.25,CC8.1,PR.PS-06,Engineering,Partial
-CTL-27,Technology,Change management with approval and testing,8.32,CC8.1,PR.PS-01,Engineering,Implemented
-CTL-28,Cloud,Cloud service security requirements,5.23,CC9.2,GV.SC-07,IT Ops,Not implemented
+control_id,domain,control_name,iso27001_2022,soc2_tsc,nist_csf_2,iso42001_2023,owner,status
+CTL-01,Governance,Information security policy approved and reviewed yearly,5.1,CC5.3,GV.PO-01,,CISO,Implemented
+CTL-02,Governance,Security roles and responsibilities defined,5.2,CC1.3,GV.RR-02,,CISO,Implemented
+CTL-03,Governance,Legal and regulatory requirements register,5.31,,GV.OC-03,,Legal,Partial
+CTL-04,Asset Management,Inventory of information assets with owners,5.9,CC6.1,ID.AM-01,,IT Ops,Implemented
+CTL-05,Access Control,Access control policy (least privilege),5.15,CC6.1,PR.AA-05,,IT Ops,Implemented
+CTL-06,Access Control,User lifecycle: joiner / mover / leaver,5.16,CC6.2,PR.AA-01,,HR + IT Ops,Partial
+CTL-07,Access Control,Multi-factor authentication for all remote and admin access,8.5,CC6.1,PR.AA-03,,IT Ops,Implemented
+CTL-08,Access Control,Quarterly user access reviews,5.18,CC6.3,PR.AA-05,,System Owners,Not implemented
+CTL-09,Access Control,Privileged access restricted and logged,8.2,CC6.3,PR.AA-05,,IT Ops,Partial
+CTL-10,Supplier Management,Supplier security due diligence before onboarding,5.19,CC9.2,GV.SC-06,,Procurement,Partial
+CTL-11,Supplier Management,Security clauses in supplier contracts,5.20,CC9.2,GV.SC-05,,Legal,Implemented
+CTL-12,Supplier Management,Ongoing monitoring of critical suppliers,5.22,CC9.2,GV.SC-07,,Procurement,Not implemented
+CTL-13,Incident Management,Incident response plan with defined roles,5.24,CC7.3,RS.MA-01,,Security Ops,Implemented
+CTL-14,Incident Management,Post-incident review and lessons learned,5.27,CC7.5,ID.IM-03,,Security Ops,Partial
+CTL-15,Business Continuity,ICT continuity plan tested yearly,5.30,A1.3,RC.RP-01,,IT Ops,Not implemented
+CTL-16,People,Background screening before hiring,6.1,CC1.4,,,HR,Implemented
+CTL-17,People,Security awareness training at onboarding and yearly,6.3,CC2.2,PR.AT-01,,HR,Implemented
+CTL-18,Technology,Endpoint protection on all laptops and servers,8.7,CC6.8,DE.CM-01,,IT Ops,Implemented
+CTL-19,Technology,Vulnerability scanning and patching within SLA,8.8,CC7.1,ID.RA-01,,IT Ops,Partial
+CTL-20,Technology,Secure configuration baselines,8.9,CC7.1,PR.PS-01,,IT Ops,Partial
+CTL-21,Technology,Backups taken daily and restore-tested,8.13,A1.2,PR.DS-11,,IT Ops,Implemented
+CTL-22,Technology,Security logging with retention,8.15,CC7.2,PR.PS-04,,Security Ops,Implemented
+CTL-23,Technology,Security monitoring and alerting,8.16,CC7.2,DE.CM-01,,Security Ops,Partial
+CTL-24,Technology,Network segmentation and firewall rules review,8.20,CC6.6,PR.IR-01,,IT Ops,Implemented
+CTL-25,Technology,Encryption of data at rest and in transit,8.24,CC6.7,PR.DS-01,,IT Ops,Implemented
+CTL-26,Technology,Secure development and code review,8.25,CC8.1,PR.PS-06,,Engineering,Partial
+CTL-27,Technology,Change management with approval and testing,8.32,CC8.1,PR.PS-01,,Engineering,Implemented
+CTL-28,Cloud,Cloud service security requirements,5.23,CC9.2,GV.SC-07,,IT Ops,Not implemented
+CTL-29,Data Protection,"Data leakage prevention on email, web, endpoints and SaaS (incl. AI tools)",8.12,CC6.7,PR.DS-01,,Security Ops,Partial
+CTL-30,Data Protection,Masking or synthetic data in test and vendor environments,8.11;8.33,C1.1,PR.DS-01,,Engineering,Not implemented
+CTL-31,Third-Party Apps,Approval and review of connected SaaS apps and OAuth tokens,5.23,CC6.1,GV.SC-07,,IT Ops,Not implemented
+CTL-32,People,Help desk identity verification before password or MFA resets,5.17,CC6.2,PR.AA-02,,IT Ops,Partial
+CTL-33,Technology,Secrets scanning and access control on code repositories,8.4,CC8.1,PR.PS-06,,Engineering,Partial
+AI-01,AI Governance,AI policy approved and aligned with security and privacy policies,5.1,,GV.PO-01,A.2.2;A.2.3,CISO,Partial
+AI-02,AI Governance,AI roles and accountability with a channel to report AI concerns,5.2,,GV.RR-02,A.3.2;A.3.3,CISO,Not implemented
+AI-03,AI Governance,Approved AI tools list and staff rules: no customer data in unapproved AI apps,5.10,,,A.9.2;A.9.4,CISO,Not implemented
+AI-04,AI Governance,AI system impact assessment before deployment,,,ID.RA-04,A.5.2;A.5.4,Risk,Not implemented
+AI-05,AI Governance,"Inventory of AI systems, models, data and tooling",5.9,,ID.AM-08,A.4.2;A.4.3;A.4.4,IT Ops,Partial
+AI-06,AI Governance,Quality and provenance checks for training and grounding data,,,,A.7.4;A.7.5,Data,Partial
+AI-07,AI Governance,"AI security testing before release (prompt injection, data leakage, jailbreaks)",8.29,CC8.1,,A.6.2.4,Engineering,Not implemented
+AI-08,AI Governance,Monitoring and event logs for AI systems in production,8.15;8.16,CC7.2,DE.CM-09,A.6.2.6;A.6.2.8,Security Ops,Partial
+AI-09,AI Governance,"AI supplier due diligence and contract terms (data use, training opt-out)",5.19;5.20,CC9.2,GV.SC-05,A.10.2;A.10.3,Procurement,Partial
+AI-10,AI Governance,AI incident communication to users and regulators,5.24,CC7.4,RS.CO-02,A.8.4,Security Ops,Not implemented
+AI-11,AI Governance,Documentation and information for users of AI systems,,,,A.8.2,Product,Implemented
