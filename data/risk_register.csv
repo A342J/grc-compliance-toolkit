@@ -1,0 +1,12 @@
+risk_id,title,category,likelihood,impact,owner,treatment,linked_controls,target_date,status
+R-001,Former employee keeps access to SaaS tools,Access,4,4,IT Ops,Mitigate,CTL-06;CTL-08,2027-01-31,Open
+R-002,Critical supplier suffers a data breach,Third Party,3,5,Procurement,Mitigate,CTL-10;CTL-11;CTL-12,2027-03-31,Open
+R-003,Ransomware encrypts file servers,Technology,3,5,IT Ops,Mitigate,CTL-18;CTL-21;CTL-19,2027-02-28,Open
+R-004,Unpatched internet-facing server exploited,Technology,4,4,IT Ops,Mitigate,CTL-19;CTL-20,2027-01-15,Open
+R-005,Phishing leads to account takeover,People,4,3,Security Ops,Mitigate,CTL-07;CTL-17,2026-12-31,Open
+R-006,Cloud storage bucket made public by mistake,Cloud,3,4,IT Ops,Mitigate,CTL-28;CTL-20;CTL-25,2027-02-15,Open
+R-007,Outage longer than 24 hours with no tested recovery,Continuity,2,5,IT Ops,Mitigate,CTL-15;CTL-21,2027-04-30,Open
+R-008,Non-compliance with data protection law,Compliance,2,4,Legal,Mitigate,CTL-03;CTL-25,2027-03-31,Open
+R-009,Insecure code released to production,Technology,3,3,Engineering,Mitigate,CTL-26;CTL-27,2027-02-28,Open
+R-010,Security incident not detected in time,Technology,3,4,Security Ops,Mitigate,CTL-22;CTL-23;CTL-13,2027-01-31,Open
+R-011,Laptop theft exposes customer data,Technology,2,3,IT Ops,Accept,CTL-25;CTL-18,2026-12-31,Accepted

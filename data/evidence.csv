@@ -1,0 +1,14 @@
+evidence_id,control_id,description,owner,due_date,collected_date,status
+EV-001,CTL-01,Signed policy with approval date,CISO,2026-11-30,2026-11-20,Collected
+EV-002,CTL-04,Asset inventory export,IT Ops,2026-12-15,2026-12-10,Collected
+EV-003,CTL-06,Sample of 10 leaver tickets with access removal dates,HR + IT Ops,2026-12-10,,Pending
+EV-004,CTL-07,MFA enforcement report from identity provider,IT Ops,2026-12-15,2026-12-12,Collected
+EV-005,CTL-08,Q4 access review sign-offs,System Owners,2026-12-20,,Pending
+EV-006,CTL-10,Completed security questionnaires for new suppliers,Procurement,2027-01-15,,Pending
+EV-007,CTL-13,Incident response plan and last tabletop exercise notes,Security Ops,2026-12-01,2026-11-28,Collected
+EV-008,CTL-15,Continuity test report,IT Ops,2026-11-30,,Pending
+EV-009,CTL-17,Training completion report (target 95 percent),HR,2026-12-31,,Pending
+EV-010,CTL-19,Monthly patch compliance report,IT Ops,2026-12-05,2026-12-18,Collected late
+EV-011,CTL-21,Backup restore test record,IT Ops,2026-12-20,2026-12-19,Collected
+EV-012,CTL-22,Log retention configuration screenshot,Security Ops,2027-01-10,,Pending
+EV-013,CTL-27,Sample of 15 change tickets with approvals,Engineering,2026-12-18,2026-12-17,Collected
