@@ -13,7 +13,8 @@ from pathlib import Path
 STATUS_WEIGHT = {"Implemented": 1.0, "Partial": 0.5, "Not implemented": 0.0}
 FRAMEWORKS = {"iso27001_2022": "ISO/IEC 27001:2022 Annex A",
               "soc2_tsc": "SOC 2 Trust Services Criteria",
-              "nist_csf_2": "NIST CSF 2.0"}
+              "nist_csf_2": "NIST CSF 2.0",
+              "iso42001_2023": "ISO/IEC 42001:2023 Annex A (AI)"}
 
 
 class ValidationError(ValueError):
@@ -28,6 +29,7 @@ class Control:
     iso27001_2022: str
     soc2_tsc: str
     nist_csf_2: str
+    iso42001_2023: str
     owner: str
     status: str
 

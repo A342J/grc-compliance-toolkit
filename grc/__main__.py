@@ -7,6 +7,7 @@ from pathlib import Path
 
 from grc.core import (framework_coverage, load_controls, load_evidence, load_risks,
                       overdue_evidence, rating)
+from grc.incidents import exposure, load_incidents
 from grc.report import build_dashboard
 
 
@@ -21,6 +22,8 @@ def main() -> None:
     controls = load_controls(data / "controls.csv")
     risks = load_risks(data / "risk_register.csv", controls)
     evidence = load_evidence(data / "evidence.csv", controls)
+    incidents_file = data / "incident_lessons.csv"
+    incidents = load_incidents(incidents_file, controls) if incidents_file.exists() else []
 
     print(f"Loaded {len(controls)} controls, {len(risks)} risks, {len(evidence)} evidence items")
     for name, v in framework_coverage(controls).items():
@@ -28,7 +31,10 @@ def main() -> None:
     high = [r for r in risks if rating(r.residual_score) in ("Critical", "High")]
     print(f"  High or critical residual risks: {len(high)}")
     print(f"  Overdue evidence items: {len(overdue_evidence(evidence, as_of))}")
-    out = build_dashboard(controls, risks, evidence, as_of, Path(args.out))
+    if incidents:
+        exposed = sum(exposure(i, controls)["level"] == "Exposed" for i in incidents)
+        print(f"  Real-world breaches we are exposed to: {exposed} of {len(incidents)}")
+    out = build_dashboard(controls, risks, evidence, as_of, Path(args.out), incidents)
     print(f"Dashboard: {out}")
 
 

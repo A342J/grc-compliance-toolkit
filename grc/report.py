@@ -7,6 +7,7 @@ from datetime import date
 from pathlib import Path
 
 from grc.core import (control_gaps, framework_coverage, overdue_evidence, rating)
+from grc.incidents import exposure, most_needed_controls, root_cause_summary
 
 RATING_COLOUR = {"Critical": "#c62828", "High": "#ef6c00", "Medium": "#f9a825", "Low": "#2e7d32"}
 
@@ -28,7 +29,31 @@ def heatmap(risks) -> str:
     return f'<table class="heat"><caption>Impact (rows) x Likelihood (columns)</caption>{cells}</table>'
 
 
-def build_dashboard(controls, risks, evidence, as_of: date, out_dir: Path) -> Path:
+EXPOSURE_COLOUR = {"Exposed": "#c62828", "Partly protected": "#ef6c00", "Protected": "#2e7d32"}
+
+
+def incident_section(controls, incidents) -> str:
+    if not incidents:
+        return ""
+    rows = ""
+    for i in incidents:
+        ex = exposure(i, controls)
+        rows += (f"<tr><td>{_e(i.disclosed)}</td><td>{_e(i.organisation)}<br><span class='muted'>{_e(i.sector)}</span></td>"
+                 f"<td>{_e(i.what_happened)}</td><td>{_e(i.root_cause)}</td><td><b>{_e(i.solution_type)}</b><br>{_e(i.improvements)}</td>"
+                 f"<td style='color:{EXPOSURE_COLOUR[ex['level']]}'><b>{ex['level']}</b><br>{_e(', '.join(ex['gaps']) or '-')}</td>"
+                 f"<td><a href='{_e(i.source)}'>source</a></td></tr>")
+    themes = "".join(f"<li>{_e(t)}: <b>{n}</b></li>" for t, n in root_cause_summary(incidents))
+    needed = "".join(f"<li><b>{_e(c.control_id)}</b> {_e(c.control_name)} ({_e(c.status)}): would have helped in {n} incidents</li>"
+                     for c, n in most_needed_controls(incidents, controls))
+    exposed = sum(exposure(i, controls)["level"] == "Exposed" for i in incidents)
+    return f"""<h2>Lessons from 2025-26 bank and IT-company breaches: could this happen to us?</h2>
+<p>{len(incidents)} public incidents mapped to our controls. We are <b>exposed</b> to {exposed} of them today.</p>
+<div style="display:flex;gap:40px"><div><b>Root-cause themes</b><ul>{themes}</ul></div>
+<div><b>Top improvements to fund first</b><ol>{needed}</ol></div></div>
+<table><tr><th>Disclosed</th><th>Organisation</th><th>What happened</th><th>Root cause</th><th>Solution type and improvements</th><th>Our exposure (gaps)</th><th>Source</th></tr>{rows}</table>"""
+
+
+def build_dashboard(controls, risks, evidence, as_of: date, out_dir: Path, incidents=None) -> Path:
     out_dir.mkdir(parents=True, exist_ok=True)
     cov = framework_coverage(controls)
     overdue = overdue_evidence(evidence, as_of)
@@ -70,6 +95,7 @@ th,td{{border:1px solid #ccc;padding:6px 9px;text-align:left;vertical-align:top}
 <h2>Risk heat map (inherent)</h2>{heatmap(risks)}
 <h2>Risk register (sorted by residual risk)</h2><table><tr><th>ID</th><th>Risk</th><th>Inherent</th><th>Rating</th><th>Residual</th><th>Residual rating</th><th>Owner</th><th>Treatment</th><th>Target</th></tr>{risk_rows}</table>
 <h2>Control gaps (ranked by open-risk exposure)</h2><table><tr><th>Control</th><th>Name</th><th>Status</th><th>ISO 27001</th><th>Open risks</th><th>Exposure</th></tr>{gap_rows}</table>
+{incident_section(controls, incidents)}
 <h2>Overdue audit evidence</h2><table><tr><th>Evidence</th><th>Control</th><th>Description</th><th>Owner</th><th>Due</th><th>Days overdue</th></tr>{overdue_rows}</table>
 </body></html>"""
     out = out_dir / "grc_dashboard.html"
